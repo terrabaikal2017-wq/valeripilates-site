@@ -1,4 +1,4 @@
-/** Manual Instagram feed, in display order. Add new posts at the top.
+/** Manual Instagram feed, newest first.
  * Covers are saved locally; no Instagram API or embed scripts are required.
  */
 export type InstagramPost = {
@@ -9,41 +9,38 @@ export type InstagramPost = {
   link?: string;
 };
 
+/** Draft refresh requested 25 Dec 2026.
+ * The five links below are supplied by the studio; order is newest first.
+ * IMPORTANT BEFORE DEPLOY: Replace post-1.jpg ... post-5.jpg with the
+ * corresponding real cover images. Those files currently belong to the
+ * previous posts and MUST NOT be published with these new links.
+ * Confirm which posts are Reels and set type: "reel" for those entries.
+ * When Sanity has social posts, it overrides this fallback list.
+ */
 export const instagramPosts: InstagramPost[] = [
   {
-    id: "DgK_0TuCfU7",
-    type: "reel",
-    url: "/images/social/post-1.jpg",
-    caption: "Good energy, good mood, 50 minutes just for you. If you know, you know.",
-    link: "https://www.instagram.com/valeripilates/reel/DgK_0TuCfU7/",
+    id: "DhWnFleoyB_",
+    url: "/images/social/post-1.jpg", // TODO: matching new cover required
+    link: "https://www.instagram.com/p/DhWnFleoyB_/",
   },
   {
-    id: "DgIKUE7CjL5",
-    type: "photo",
-    url: "/images/social/post-2.jpg",
-    caption:
-      "Join us for a Christmas candle masterclass on Saturday, December 5, 2:00–4:00 PM. Make your own candle at VALERI in Arjan — 250 AED.",
-    link: "https://www.instagram.com/valeripilates/p/DgIKUE7CjL5/",
+    id: "DhTDj5BiicS",
+    url: "/images/social/post-2.jpg", // TODO: matching new cover required
+    link: "https://www.instagram.com/p/DhTDj5BiicS/",
   },
   {
-    id: "DgFuBZXik2B",
-    type: "reel",
-    url: "/images/social/post-3.jpg",
-    caption: "Small steps every day make a big difference. Send this to someone who needs the reminder.",
-    link: "https://www.instagram.com/valeripilates/reel/DgFuBZXik2B/",
+    id: "DhQUVS6xOQt",
+    url: "/images/social/post-3.jpg", // TODO: matching new cover required
+    link: "https://www.instagram.com/p/DhQUVS6xOQt/",
   },
   {
-    id: "Df-ACUvCBms",
-    type: "reel",
-    url: "/images/social/post-4.jpg",
-    caption: "Fridays look better upside down. Have a beautiful weekend.",
-    link: "https://www.instagram.com/valeripilates/reel/Df-ACUvCBms/",
+    id: "Dg2a9AOiFh3",
+    url: "/images/social/post-4.jpg", // TODO: matching new cover required
+    link: "https://www.instagram.com/p/Dg2a9AOiFh3/",
   },
   {
-    id: "Df636v3iSnx",
-    type: "reel",
-    url: "/images/social/post-5.jpg",
-    caption: "Pilates mode: on. Your reformer is waiting — book your next class.",
-    link: "https://www.instagram.com/valeripilates/reel/Df636v3iSnx/",
+    id: "Dgupqd4tKpr",
+    url: "/images/social/post-5.jpg", // TODO: matching new cover required
+    link: "https://www.instagram.com/p/Dgupqd4tKpr/",
   },
 ];
