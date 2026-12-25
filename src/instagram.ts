@@ -20,16 +20,22 @@ export type InstagramPost = {
 export const instagramPosts: InstagramPost[] = [
   {
     id: "DhWnFleoyB_",
+    type: "reel",
+    caption: "Merry Christmas & happy holidays 🎄 Thank you for being with us. Wishing you a cozy, joyful season and lots of good moments ahead 🤍",
     url: "/images/social/post-1.jpg", // TODO: matching new cover required
     link: "https://www.instagram.com/p/DhWnFleoyB_/",
   },
   {
     id: "DhTDj5BiicS",
+    type: "reel",
+    caption: "Pilates first. Presents later 😌🎄",
     url: "/images/social/post-2.jpg", // TODO: matching new cover required
     link: "https://www.instagram.com/p/DhTDj5BiicS/",
   },
   {
     id: "DhQUVS6xOQt",
+    type: "reel",
+    caption: "Ho ho hold that plank 🎄 Little surprises are waiting for you at the studio this Christmas & New Year 🎁 See you on the reformer 🤍",
     url: "/images/social/post-3.jpg", // TODO: matching new cover required
     link: "https://www.instagram.com/p/DhQUVS6xOQt/",
   },
@@ -40,6 +46,8 @@ export const instagramPosts: InstagramPost[] = [
   },
   {
     id: "Dgupqd4tKpr",
+    type: "reel",
+    caption: "Our arches got a little festive 🎀 Come see them in person this December 🤍",
     url: "/images/social/post-5.jpg", // TODO: matching new cover required
     link: "https://www.instagram.com/p/Dgupqd4tKpr/",
   },
