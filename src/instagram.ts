@@ -1,4 +1,4 @@
-/** Manual Instagram feed, in display order. Add new posts at the top.
+/** Manual Instagram feed, newest first.
  * Covers are saved locally; no Instagram API or embed scripts are required.
  */
 export type InstagramPost = {
@@ -9,41 +9,40 @@ export type InstagramPost = {
   link?: string;
 };
 
+/** Five manual posts chosen by the studio; newest first. */
 export const instagramPosts: InstagramPost[] = [
   {
-    id: "DgK_0TuCfU7",
+    id: "DhWnFleoyB_",
     type: "reel",
+    caption: "Merry Christmas & happy holidays 🎄 Thank you for being with us. Wishing you a cozy, joyful season and lots of good moments ahead 🤍",
     url: "/images/social/post-1.jpg",
-    caption: "Good energy, good mood, 50 minutes just for you. If you know, you know.",
-    link: "https://www.instagram.com/valeripilates/reel/DgK_0TuCfU7/",
+    link: "https://www.instagram.com/p/DhWnFleoyB_/",
   },
   {
-    id: "DgIKUE7CjL5",
-    type: "photo",
-    url: "/images/social/post-2.jpg",
-    caption:
-      "Join us for a Christmas candle masterclass on Saturday, December 5, 2:00–4:00 PM. Make your own candle at VALERI in Arjan — 250 AED.",
-    link: "https://www.instagram.com/valeripilates/p/DgIKUE7CjL5/",
-  },
-  {
-    id: "DgFuBZXik2B",
+    id: "DhTDj5BiicS",
     type: "reel",
-    url: "/images/social/post-3.jpg",
-    caption: "Small steps every day make a big difference. Send this to someone who needs the reminder.",
-    link: "https://www.instagram.com/valeripilates/reel/DgFuBZXik2B/",
+    caption: "Pilates first. Presents later 😌🎄",
+    url: "/images/social/post-2.jpg",
+    link: "https://www.instagram.com/p/DhTDj5BiicS/",
   },
   {
-    id: "Df-ACUvCBms",
+    id: "DhQUVS6xOQt",
+    type: "reel",
+    caption: "Ho ho hold that plank 🎄 Little surprises are waiting for you at the studio this Christmas & New Year 🎁 See you on the reformer 🤍",
+    url: "/images/social/post-3.jpg",
+    link: "https://www.instagram.com/p/DhQUVS6xOQt/",
+  },
+  {
+    id: "Dg2a9AOiFh3",
     type: "reel",
     url: "/images/social/post-4.jpg",
-    caption: "Fridays look better upside down. Have a beautiful weekend.",
-    link: "https://www.instagram.com/valeripilates/reel/Df-ACUvCBms/",
+    link: "https://www.instagram.com/p/Dg2a9AOiFh3/",
   },
   {
-    id: "Df636v3iSnx",
+    id: "Dgupqd4tKpr",
     type: "reel",
+    caption: "Our arches got a little festive 🎀 Come see them in person this December 🤍",
     url: "/images/social/post-5.jpg",
-    caption: "Pilates mode: on. Your reformer is waiting — book your next class.",
-    link: "https://www.instagram.com/valeripilates/reel/Df636v3iSnx/",
+    link: "https://www.instagram.com/p/Dgupqd4tKpr/",
   },
 ];
