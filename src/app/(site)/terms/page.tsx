@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import LegalDoc from "@/components/LegalDoc";
 import { getLegal } from "@/data";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description:
-    "VALERI Terms & Conditions — bookings, cancellations, class packs, memberships, refunds and studio policy. Draft, pending final legal review.",
-  robots: { index: false },
-};
+export const metadata: Metadata = pageMetadata("/terms");
 
 export default async function TermsPage() {
   const doc = await getLegal("terms");

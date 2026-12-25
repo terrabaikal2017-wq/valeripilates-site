@@ -19,9 +19,9 @@ export const site = {
   logoSub: "pilates studio",
   headerCta: "Book",
   bookCta: "Book your first class",
-  seoTitle: "VALERI | Reformer Pilates in Arjan, Dubai",
+  seoTitle: "Reformer Pilates Studio in Arjan, Dubai | VALERI",
   seoDescription:
-    "Reformer Pilates in Oxford Gardens, Arjan — Dubai. Small classes, real coaching, every level welcome. Book your first class from AED 80.",
+    "Discover VALERI Reformer Pilates in Oxford Gardens, Arjan, Dubai. Small group classes for all levels and private sessions. Book your first class online.",
   copyrightYear: "2026",
   footerTagline: "Reformer Pilates studio",
   footerNote: "Prototype — imagery is placeholder.",
@@ -56,8 +56,8 @@ export const images = {
 
 export const copy = {
   home: {
-    eyebrow: "",
-    headline: "Pilates that\nfeels good.",
+    eyebrow: "Pilates that feels good.",
+    headline: "Reformer Pilates\nin Arjan, Dubai",
     sub: "Feel stronger. Move better. See progress.",
     cta: "Book your first class",
     belongEyebrow: "New here? Good.",
@@ -85,7 +85,7 @@ export const copy = {
   },
   classes: {
     eyebrow: "Classes",
-    headline: "Reformer Pilates.\nYour level, your pace.",
+    headline: "Reformer Pilates classes\nin Arjan, Dubai",
     lead1:
       "One workout — Reformer Pilates — done properly: full-body strength, mobility, posture, control. What changes between classes is the pace, the load, and how much the instructor breaks things down.",
     lead2: "You don’t need to fit yourself into a level. Start where you are and progress from there.",
@@ -99,7 +99,7 @@ export const copy = {
   },
   firstVisit: {
     eyebrow: "First Visit",
-    headline: "Never tried Reformer? Come anyway.",
+    headline: "Your first Pilates class in Arjan, Dubai",
     lead: "Your first class doesn’t have to be perfect. It just has to be your first. Here’s exactly what happens.",
     cta: "Book your first class — AED 80",
     stepsEyebrow: "How it works",
@@ -109,7 +109,7 @@ export const copy = {
   },
   team: {
     eyebrow: "Team",
-    headline: "Meet the people you’ll move with.",
+    headline: "Pilates instructors in Arjan, Dubai",
     lead: "Qualified instructors who coach properly and know your name. This is who’s teaching at VALERI.",
     instructorsLabel: "Instructors",
     instructorsLead: "The people teaching at VALERI — you’ll meet one of them on your first visit.",
@@ -129,14 +129,14 @@ export const copy = {
     socialNote: "Studio moments as they happen.",
   },
   schedule: {
-    headline: "Schedule",
+    headline: "Reformer Pilates schedule in Arjan, Dubai",
     lead: "See what’s on, pick a time, book. New here? Choose “First Class — AED 80”.",
     notesLabel: "Before you book",
     notesHeadline: "A few things to know.",
     findUsHeadline: "Find us",
   },
   pricing: {
-    headline: "Pricing",
+    headline: "Pilates pricing in Arjan, Dubai",
     lead: "Start easy — pay less as you settle into a routine.",
     facts: "All prices include 5% VAT · No lock-in",
     introLabel: "New to VALERI",

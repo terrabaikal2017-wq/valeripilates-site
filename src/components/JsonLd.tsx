@@ -1,7 +1,30 @@
 import type { SiteSettings } from "@/data";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://valeripilates.com";
+import { canonicalUrl } from "@/lib/site-url";
+
+const siteUrl = canonicalUrl("/");
+
+function schemaScript(data: object) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+export function WebsiteJsonLd() {
+  return schemaScript({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}#website`,
+    name: "VALERI Pilates",
+    alternateName: "VALERI",
+    url: siteUrl,
+    inLanguage: "en-AE",
+    publisher: { "@id": `${siteUrl}#studio` },
+  });
+}
 
 export default function JsonLd({ settings }: { settings: SiteSettings }) {
   const sameAs = [settings.instagramUrl].filter(Boolean);
@@ -9,12 +32,16 @@ export default function JsonLd({ settings }: { settings: SiteSettings }) {
   const data = {
     "@context": "https://schema.org",
     "@type": "ExerciseGym",
-    "@id": `${siteUrl}/#studio`,
-    name: settings.legalName || settings.name,
-    alternateName: settings.name,
+    "@id": `${siteUrl}#studio`,
+    name: settings.name,
+    alternateName: "VALERI Pilates",
+    legalName: settings.legalName,
     description: settings.seoDescription,
     url: siteUrl,
-    image: `${siteUrl}/images/home-hero.jpg`,
+    image: canonicalUrl(settings.images.homeHero.src),
+    ...(settings.logoUrl ? { logo: canonicalUrl(settings.logoUrl) } : {}),
+    ...(settings.phone ? { telephone: settings.phone } : {}),
+    hasMap: settings.mapUrl,
     address: {
       "@type": "PostalAddress",
       streetAddress: settings.addressLine1,
@@ -31,15 +58,10 @@ export default function JsonLd({ settings }: { settings: SiteSettings }) {
       "@type": "Place",
       name: "Arjan, Dubai",
     },
-    ...(settings.email ? { email: settings.email } : {}),
+    ...(settings.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(settings.email) ? { email: settings.email } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     priceRange: "$$",
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  return schemaScript(data);
 }

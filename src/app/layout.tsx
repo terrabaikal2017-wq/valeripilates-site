@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { getSiteSettings } from "@/data";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 /* Self-hosted copies of Google Fonts (Google CDN blocked at build time here).
@@ -69,7 +70,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   const metadata: Metadata = {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://valeripilates.com"),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: settings.seoTitle,
       template: `%s | ${settings.name}`,

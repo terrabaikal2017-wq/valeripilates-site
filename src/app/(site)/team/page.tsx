@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import {
   getTeam,
@@ -11,11 +12,10 @@ import {
 import FinalCta from "@/components/FinalCta";
 import SocialGrid from "@/components/SocialGrid";
 
-export const metadata: Metadata = {
-  title: "Team",
-  description:
-    "Meet the instructors at VALERI — a Reformer Pilates studio in Oxford Gardens, Arjan, Dubai.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return pageMetadata("/team", { image: settings.images.teamHero });
+}
 
 export default async function TeamPage() {
   const [team, stories, events, social, settings] = await Promise.all([

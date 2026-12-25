@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { getSiteSettings } from "@/data";
 import FinalCta from "@/components/FinalCta";
 import GlofoxEmbed from "@/components/GlofoxEmbed";
 import FirstClassOffer from "@/components/FirstClassOffer";
 
-export const metadata: Metadata = {
-  title: "Schedule",
-  description:
-    "The VALERI class schedule — see what's on, pick a time and book. New clients start with the AED 80 first class. Reformer Pilates in Arjan, Dubai.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return pageMetadata("/schedule", { image: settings.images.studio });
+}
 
 export default async function SchedulePage() {
   const site = await getSiteSettings();

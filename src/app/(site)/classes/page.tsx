@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,11 +8,10 @@ import Breaks from "@/components/Breaks";
 import FinalCta from "@/components/FinalCta";
 import PhotoGallery from "@/components/PhotoGallery";
 
-export const metadata: Metadata = {
-  title: "Classes",
-  description:
-    "Reformer Pilates at VALERI — First Move, Real Move Beginners to Advanced, All Levels, and Private 1:1.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return pageMetadata("/classes", { image: settings.images.classesHero });
+}
 
 function galleryImages(primary: { src: string; alt: string }, extra: { src: string; alt: string }[]) {
   const seen = new Set<string>();

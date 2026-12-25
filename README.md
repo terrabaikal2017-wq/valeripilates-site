@@ -70,6 +70,19 @@ unavailable feed falls back to `src/instagram.ts`. Other Sanity content is
 unaffected. Published CMS edits are revalidated on the site's normal 60-second
 cache interval. No Instagram login is needed.
 
+## Local SEO
+
+- The six marketing pages have individual titles, descriptions, canonical URLs
+  and social share metadata in `src/lib/seo.ts`.
+- Canonical URLs and the sitemap always use `https://valeripilates.com`, the
+  primary production domain. The .ae domain can continue serving the site.
+- Main headings come from `src/content.ts` or localized Sanity overrides.
+  Include Pilates, Arjan and Dubai in edited main headings. Older generic
+  headings fall back to the localized defaults.
+- Homepage SEO overrides in Sanity are retained when they mention Pilates,
+  Arjan and Dubai. The other page metadata is maintained in code.
+- Legal drafts and Sanity Studio remain outside the marketing sitemap.
+
 ## Environment
 
 Copy `.env.local.example` → `.env.local`. The site runs without any env vars

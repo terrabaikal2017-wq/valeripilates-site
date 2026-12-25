@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import type { Plan } from "@/content";
 import { getSiteSettings } from "@/data";
@@ -6,11 +7,10 @@ import FinalCta from "@/components/FinalCta";
 import GlofoxEmbed from "@/components/GlofoxEmbed";
 import { glofoxPortalSrc } from "@/lib/glofox";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "VALERI pricing — first class from AED 80, class packs, monthly memberships and private sessions. All prices include 5% VAT. No lock-in.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return pageMetadata("/pricing", { image: settings.images.studio });
+}
 
 function Cards({ plans }: { plans: Plan[] }) {
   return (

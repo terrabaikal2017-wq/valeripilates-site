@@ -19,6 +19,7 @@ import {
 import * as fb from "@/content";
 import type { ClassLevel, Plan, ScheduleNote } from "@/content";
 import { instagramPosts, type InstagramPost } from "@/instagram";
+import { hasLocalPilates } from "@/lib/seo";
 import { privacy, privacyIntro, terms, termsIntro, type LegalSection } from "@/legal";
 
 type Img = { url?: string; alt?: string } | null | undefined;
@@ -51,6 +52,14 @@ function mergeStrings<T extends Record<string, string>>(base: T, overlay?: Parti
     if (typeof v === "string" && v.trim()) out[key] = v as T[typeof key];
   }
   return out;
+}
+
+/** Preserve CMS copy, but use the localized default when a saved main heading lacks the service or location. */
+function mergeLocalHeading<T extends Record<string, string> & { headline: string }>(
+  base: T, overlay?: Partial<T> | null,
+): T {
+  const copy = mergeStrings(base, overlay);
+  return hasLocalPilates(copy.headline) ? copy : { ...copy, headline: base.headline };
 }
 
 /** Sanity sometimes still has "Schedule." / "Pricing." — drop a lone trailing period. */
@@ -228,15 +237,15 @@ function mapSettings(s: SettingsRow | null): SiteSettings {
     },
     copy: {
       home: {
-        ...mergeStrings(fb.copy.home, s.home),
+        ...mergeLocalHeading(fb.copy.home, s.home),
         // Keep Glofox-aligned class guidance in code (Sanity often lags renames).
         classesHelper: fb.copy.home.classesHelper,
       },
-      classes: mergeStrings(fb.copy.classes, s.classesPage),
-      firstVisit: mergeStrings(fb.copy.firstVisit, s.firstVisit),
-      team: mergeStrings(fb.copy.team, s.teamPage),
-      schedule: stripTrailingPeriod(mergeStrings(fb.copy.schedule, s.schedulePage), "headline"),
-      pricing: stripTrailingPeriod(mergeStrings(fb.copy.pricing, s.pricingPage), "headline"),
+      classes: mergeLocalHeading(fb.copy.classes, s.classesPage),
+      firstVisit: mergeLocalHeading(fb.copy.firstVisit, s.firstVisit),
+      team: mergeLocalHeading(fb.copy.team, s.teamPage),
+      schedule: stripTrailingPeriod(mergeLocalHeading(fb.copy.schedule, s.schedulePage), "headline"),
+      pricing: stripTrailingPeriod(mergeLocalHeading(fb.copy.pricing, s.pricingPage), "headline"),
       band: mergeStrings(fb.copy.band, s.band),
       cta: mergeStrings(fb.copy.cta, s.cta),
     },

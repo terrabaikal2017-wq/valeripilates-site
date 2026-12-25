@@ -86,8 +86,8 @@ export const siteSettings = defineType({
     defineField({ name: "instagramHandle", title: "Instagram handle", type: "string", group: "contact", description: "With the @, e.g. @valeri" }),
     defineField({ name: "instagramUrl", title: "Instagram URL", type: "url", group: "contact" }),
     defineField({ name: "mapEmbedUrl", title: "Google Maps embed URL", type: "url", group: "contact", description: "The src from Google Maps → Share → Embed a map" }),
-    defineField({ name: "seoTitle", title: "Browser / Google title", type: "string", group: "contact", description: blank }),
-    defineField({ name: "seoDescription", title: "Browser / Google description", type: "text", rows: 3, group: "contact", description: blank }),
+    defineField({ name: "seoTitle", title: "Homepage SEO title", type: "string", group: "contact", description: "Include Pilates, Arjan and Dubai. Other marketing pages have individual SEO titles in code." }),
+    defineField({ name: "seoDescription", title: "Homepage SEO description", type: "text", rows: 3, group: "contact", description: "Include Pilates, Arjan and Dubai. Other marketing pages have individual descriptions in code." }),
     defineField({ name: "headerCta", title: "Header button", type: "string", group: "contact", description: "Short label, e.g. Book" }),
     defineField({ name: "bookCta", title: "Main booking button", type: "string", group: "contact", description: "e.g. Book your first class" }),
 
@@ -120,8 +120,8 @@ export const siteSettings = defineType({
       type: "object",
       group: "home",
       fields: [
-        str("eyebrow", "Hero eyebrow", { hint: "Leave blank to use “Reformer Pilates in {city}”." }),
-        str("headline", "Hero headline", { hint: "Use a new line for a second row." }),
+        str("eyebrow", "Hero eyebrow", { hint: "Leave blank to use the studio tagline." }),
+        str("headline", "Hero headline", { hint: "Include Pilates, Arjan and Dubai. Use a new line for a second row." }),
         str("sub", "Hero subline"),
         str("cta", "Hero button"),
         str("belongEyebrow", "Belong — eyebrow"),
@@ -153,7 +153,7 @@ export const siteSettings = defineType({
       group: "classesPage",
       fields: [
         str("eyebrow", "Eyebrow"),
-        str("headline", "Headline", { hint: "Use a new line for a second row." }),
+        str("headline", "Headline", { hint: "Include Pilates, Arjan and Dubai. Use a new line for a second row." }),
         str("lead1", "First paragraph", { rows: 4 }),
         str("lead2", "Second paragraph", { rows: 3 }),
         str("facts", "Facts line"),
@@ -173,7 +173,7 @@ export const siteSettings = defineType({
       group: "firstVisit",
       fields: [
         str("eyebrow", "Eyebrow"),
-        str("headline", "Headline"),
+        str("headline", "Headline", { hint: "Include Pilates, Arjan and Dubai to retain the local-search heading." }),
         str("lead", "Lead", { rows: 3 }),
         str("cta", "Button"),
         str("stepsEyebrow", "Steps — eyebrow"),
@@ -206,7 +206,7 @@ export const siteSettings = defineType({
       type: "object",
       group: "pricing",
       fields: [
-        str("headline", "Headline"),
+        str("headline", "Headline", { hint: "Include Pilates, Arjan and Dubai to retain the local-search heading." }),
         str("lead", "Lead"),
         str("facts", "Facts line"),
         str("introLabel", "Intro — label"),
@@ -271,7 +271,7 @@ export const siteSettings = defineType({
       group: "teamPage",
       fields: [
         str("eyebrow", "Eyebrow"),
-        str("headline", "Headline"),
+        str("headline", "Headline", { hint: "Include Pilates, Arjan and Dubai to retain the local-search heading." }),
         str("lead", "Lead", { rows: 3 }),
         str("instructorsLabel", "Instructors — label"),
         str("instructorsLead", "Instructors — lead"),
@@ -296,7 +296,7 @@ export const siteSettings = defineType({
       type: "object",
       group: "schedulePage",
       fields: [
-        str("headline", "Headline"),
+        str("headline", "Headline", { hint: "Include Pilates, Arjan and Dubai to retain the local-search heading." }),
         str("lead", "Lead", { rows: 3 }),
         str("notesLabel", "Notes — label"),
         str("notesHeadline", "Notes — headline"),

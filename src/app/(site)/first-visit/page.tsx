@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getSiteSettings } from "@/data";
 import FinalCta from "@/components/FinalCta";
 import FirstClassOffer from "@/components/FirstClassOffer";
 
-export const metadata: Metadata = {
-  title: "First Visit",
-  description:
-    "Never tried Reformer? Here’s exactly what happens on your first visit to VALERI — before, during and after class — plus the answers to the common questions.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return pageMetadata("/first-visit", { image: settings.images.firstVisitHero });
+}
 
 export default async function FirstVisitPage() {
   const settings = await getSiteSettings();

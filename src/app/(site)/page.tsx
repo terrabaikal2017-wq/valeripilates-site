@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { hasLocalPilates, pageMetadata } from "@/lib/seo";
+import { WebsiteJsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import { getClassLevels, getSocial, getSiteSettings } from "@/data";
@@ -5,6 +8,15 @@ import Breaks from "@/components/Breaks";
 import FinalCta from "@/components/FinalCta";
 import SocialGrid from "@/components/SocialGrid";
 import FirstClassOffer from "@/components/FirstClassOffer";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return pageMetadata("/", {
+    title: settings.seoTitle,
+    description: settings.seoDescription,
+    image: settings.images.homeHero,
+  });
+}
 
 export default async function HomePage() {
   const [social, settings, classLevels] = await Promise.all([
@@ -16,6 +28,7 @@ export default async function HomePage() {
   const home = copy.home;
   return (
     <>
+      <WebsiteJsonLd />
       <section className="hero">
         <div className="hero-media">
           <Image
@@ -28,7 +41,7 @@ export default async function HomePage() {
         </div>
         <div className="hero-inner">
           <span className="eyebrow">
-            {home.eyebrow || `Reformer Pilates in ${settings.city}`}
+            {home.eyebrow && !hasLocalPilates(home.eyebrow) ? home.eyebrow : "Pilates that feels good."}
           </span>
           <h1>
             <Breaks text={home.headline} />

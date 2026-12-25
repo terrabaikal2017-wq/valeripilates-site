@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import LegalDoc from "@/components/LegalDoc";
 import { getLegal } from "@/data";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "VALERI Privacy Policy — how Valeri Pilates Fitness Club LLC collects, uses and protects personal data. Draft, pending final legal review.",
-  robots: { index: false },
-};
+export const metadata: Metadata = pageMetadata("/privacy");
 
 export default async function PrivacyPage() {
   const doc = await getLegal("privacy");
